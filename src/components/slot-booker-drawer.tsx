@@ -105,6 +105,7 @@ function SlotBookerContent({
   const [squadSize, setSquadSize] = React.useState(initialZone === "f1" ? 1 : 4);
   const [gamerTag, setGamerTag] = React.useState("");
   const [copied, setCopied] = React.useState(false);
+  const [ticketId, setTicketId] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -153,6 +154,34 @@ function SlotBookerContent({
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard fallback not needed in non-secure contexts
+    }
+  };
+
+  const handleSaveBooking = async () => {
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          zone,
+          branch,
+          game,
+          passId,
+          date,
+          time,
+          squadSize,
+          gamerTag: gamerTag.trim() || "Chennai Squad",
+          estimatedTotal,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { booking?: { ticketId?: string } };
+        if (data.booking?.ticketId) {
+          setTicketId(data.booking.ticketId);
+        }
+      }
+    } catch {
+      // Non-blocking: WhatsApp booking still works when static-hosted without backend
     }
   };
 
@@ -422,11 +451,18 @@ function SlotBookerContent({
           </div>
 
           {/* Actions */}
+          {ticketId && (
+            <div className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 font-mono text-xs text-emerald-200">
+              Slot Ticket Saved: <span className="font-bold text-white">{ticketId}</span>
+            </div>
+          )}
+
           <div className="flex flex-col gap-2 sm:flex-row">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleSaveBooking}
               className="chamfer-sm flex flex-1 items-center justify-center gap-2 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 px-4 py-3 text-sm font-bold tracking-wide text-zinc-950 uppercase shadow-[0_0_24px_rgba(16,185,129,0.4)] transition hover:brightness-110"
             >
               <MessageCircle className="h-4 w-4" />

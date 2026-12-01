@@ -1,0 +1,67 @@
+{
+  "zones": [
+    {
+      "id": "ps5",
+      "name": "PS5 Couch Lounge",
+      "branches": {
+        "Velachery Main Rd": {
+          "totalUnits": 4,
+          "availableUnits": 2
+        },
+        "Anna Nagar 2nd Ave": {
+          "totalUnits": 3,
+          "availableUnits": 2
+        }
+      }
+    },
+    {
+      "id": "f1",
+      "name": "Pro F1 Sim Rig",
+      "branches": {
+        "Velachery Main Rd": {
+          "totalUnits": 4,
+          "availableUnits": 3
+        },
+        "Anna Nagar 2nd Ave": {
+          "totalUnits": 2,
+          "availableUnits": 1
+        }
+      }
+    },
+    {
+      "id": "pc",
+      "name": "Cyberpunk PC Rig",
+      "branches": {
+        "Velachery Main Rd": {
+          "totalUnits": 16,
+          "availableUnits": 9
+        },
+        "Anna Nagar 2nd Ave": {
+          "totalUnits": 12,
+          "availableUnits": 7
+        }
+      }
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": "01",
+      "driver": "Karthik_F1",
+      "track": "Velachery GP · Monza",
+      "time": "1:18.402"
+    },
+    {
+      "rank": "02",
+      "driver": "Arjun_VEL",
+      "track": "Anna Nagar · Silverstone",
+      "time": "1:24.819"
+    },
+    {
+      "rank": "03",
+      "driver": "Vikram_SRH",
+      "track": "Velachery GP · Spa",
+      "time": "1:43.105"
+    }
+  ],
+  "bookings": []
+}
